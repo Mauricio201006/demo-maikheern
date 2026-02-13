@@ -1,0 +1,456 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* DESIGN SYSTEM */
+:root {
+  --bg-main: #0b0b0b;
+  --bg-section: #111111;
+  --primary: #c1121f;
+  --text-main: #f5f5f5;
+  --text-muted: #b1b1b1;
+
+  --max-width: 1200px;
+  --radius: 8px;
+}
+
+/* BASE */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* CONTAINER */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(11, 11, 11, 0.9);
+  border-bottom: 1px solid #1f1f1f;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.nav a {
+  margin-left: 28px;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,.9)),
+    #000;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+/* BOTÓN */
+.btn-primary {
+  background: var(--primary);
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+  background: #a30e19;
+  transform: translateY(-2px);
+}
+
+/* SECCIONES GENERALES */
+.section {
+  padding: 100px 0;
+}
+
+.section-dark {
+  background: var(--bg-section);
+}
+
+.section h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.4rem;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+
+/* QUIÉNES SOMOS */
+.about {
+  max-width: 800px;
+}
+
+.about-text {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+}
+
+/* CLASES */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+
+
+/* HORARIOS */
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.schedule-day h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.schedule-day ul {
+  list-style: none;
+}
+
+.schedule-day li {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+.schedule-note {
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+/* PRECIOS */
+.prices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.price-card {
+  position: relative;
+  padding: 40px 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #151515, #0b0b0b);
+  border: 1px solid #222;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  text-align: center;
+  transition: all 0.35s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 35px 70px rgba(0,0,0,0.85);
+}
+
+.price-card h3 {
+  font-family: 'Oswald', sans-serif;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+.price {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.price-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* PLAN POPULAR */
+.price-card.popular {
+  border: 2px solid var(--primary);
+  background: linear-gradient(135deg, #2b0000, #0b0b0b);
+  transform: scale(1.05);
+}
+
+.price-card.popular:hover {
+  transform: scale(1.08) translateY(-10px);
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+
+/* CONDICIONES */
+.conditions-card {
+  margin-top: 60px;
+  padding: 40px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #111, #080808);
+  border: 1px solid #222;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.conditions-card h3 {
+  font-family: 'Oswald', sans-serif;
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.conditions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.conditions-list li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.conditions-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-size: 0.85rem;
+  top: 2px;
+}
+
+.conditions-note {
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid #222;
+  padding-top: 20px;
+}
+
+
+/* UBICACIÓN */
+.address {
+  margin-bottom: 24px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.map-container {
+  border: 1px solid #1f1f1f;
+  overflow: hidden;
+}
+
+/* CONTACTO */
+.contact {
+  text-align: center;
+  max-width: 600px;
+}
+
+.contact-text {
+  margin: 20px 0 30px;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  padding: 14px 22px;
+  border: 2px solid #c00000;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  background: #c00000;
+}
+
+.contact-item.whatsapp {
+  border-color: #25d366;
+}
+
+.contact-item.whatsapp:hover {
+  background: #25d366;
+  color: #000;
+}
+
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: #25d366;
+  color: #000;
+  font-size: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+
+.class-card {
+  position: relative;
+  padding: 36px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #151515, #0b0b0b);
+  border: 1px solid #222;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  transition: all 0.35s ease;
+}
+
+.class-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+}
+
+.class-card h3 {
+  margin-top: 20px;
+  font-size: 1.4rem;
+}
+
+.class-card p {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+
+.class-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Gradientes por disciplina */
+.mma {
+  background: linear-gradient(135deg, #2b0000, #0b0b0b);
+}
+
+.muaythai {
+  background: linear-gradient(135deg, #2a1600, #0b0b0b);
+}
+
+.jiujitsu {
+  background: linear-gradient(135deg, #001b2a, #0b0b0b);
+}
+
+.nogi {
+  background: linear-gradient(135deg, #24002a, #0b0b0b);
+}
+
+
+/* CLASES */
+.section-subtitle {
+  text-align: center;
+  max-width: 700px;
+  margin: 10px auto 50px;
+  color: #bbb;
+  font-size: 1rem;
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
